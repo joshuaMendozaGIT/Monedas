@@ -20,7 +20,7 @@ public class Cajero {
         
         // Calcular billetes
         for (int i = 0; i < billetes.length; i++) {
-            contadorBilletes[i] = ca0ntidadRestante / billetes[i];
+            contadorBilletes[i] = cantidadRestante / billetes[i];
             cantidadRestante %= billetes[i];
         }
         

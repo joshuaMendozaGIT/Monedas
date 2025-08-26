@@ -2,13 +2,14 @@ package monedav2;
 import java.util.Scanner;
 
 public class Moneda {
-    public static void main(String[] args) {
+   public static void main(String[] args) {
         Scanner leer = new Scanner(System.in);
-        Cajero cajero = new Cajero();
+        CajeroConInventario cajero = new CajeroConInventario();
         
-        System.out.println("Ingresa los euros a transformar");
-        System.out.println("Nota: Deben ser enteros positivos");
-        System.out.println("Ingresa 0 para terminar");
+        System.out.println("CAJERO AUTOMÁTICO CON INVENTARIO ALEATORIO");
+        System.out.println("===========================================");
+        System.out.println(cajero.mostrarInventario());
+        System.out.println("Ingresa la cantidad a cambiar (0 para terminar):");
 
         while (true) {
             int cantidad = leer.nextInt();
@@ -23,10 +24,9 @@ public class Moneda {
                 continue;
             }
 
-            cajero.setCantidad(cantidad);
-            cajero.calcularCambio();
-            System.out.println("Desglose para " + cantidad + " euros:");
-            System.out.print(cajero.getResultado());
+            String resultado = cajero.realizarCambioConInventario(cantidad);
+            System.out.println(resultado);
+            System.out.println(cajero.mostrarInventario());
         }
         
         leer.close();
